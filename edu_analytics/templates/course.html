@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Courses</title>
+
+<style>
+body{margin:0;font-family:Arial;background:white;}
+.navbar{background:#007BFF;padding:15px;}
+.navbar a{color:white;margin:15px;text-decoration:none;font-weight:bold;}
+.navbar h2{color:white;display:inline;}
+.content{padding:30px;}
+table{width:100%;border-collapse:collapse;margin-top:20px;}
+th,td{border:1px solid #007BFF;padding:10px;text-align:center;}
+th{background:#007BFF;color:white;}
+button{background:#007BFF;color:white;padding:8px;border:none;}
+h2{color:#007BFF;}
+</style>
+
+</head>
+<body>
+
+<div class="navbar">
+<h2>Edu Analytics</h2>
+<a href="/">Dashboard</a>
+<a href="/students">Students</a>
+<a href="/courses">Courses</a>
+<a href="/reports">Reports</a>
+</div>
+
+<div class="content">
+
+<h2>Courses</h2>
+
+<a href="/add_course"><button>Add Course</button></a>
+
+<table>
+<tr>
+<th>ID</th>
+<th>Course</th>
+<th>Faculty</th>
+</tr>
+
+{% for c in courses %}
+<tr>
+<td>{{c.id}}</td>
+<td>{{c.course_name}}</td>
+<td>{{c.faculty}}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
